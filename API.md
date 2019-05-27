@@ -1,6 +1,7 @@
 ## Protocol:
 
 HTTP REST
+
 All endpoints are POST (unless otherwise specified) with both request and response of type “application/json”
 
 Financial numbers are often formatted as a string as JSON does not have a decimal type
