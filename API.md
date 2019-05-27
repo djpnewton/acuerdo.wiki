@@ -1,5 +1,3 @@
-# Bronze API
-
 ## Protocol:
 
 HTTP REST
