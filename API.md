@@ -1,13 +1,13 @@
-#Bronze API
+# Bronze API
 
-##Protocol:
+## Protocol:
 
 HTTP REST
 All endpoints are POST (unless otherwise specified) with both request and response of type “application/json”
 
 Financial numbers are often formatted as a string as JSON does not have a decimal type
 
-##API Authorization
+## API Authorization
 
 Certain API endpoints require signing with the API secret.
 
@@ -15,16 +15,16 @@ Authorization is achieved with an HMAC SHA256 signature.
 
 1. Use the ASCII bytes representation of the request body as the message
 2. Compute the HMAC SHA256 of the message using the ASCII bytes representation of the api secret
-signature = HmacSha256(api_secret, message)
+   `signature = HmacSha256(api_secret, message)`
 3. Convert the signature into a base64 string
-signature = base64.b64encode(signature)
-4. Provide the signature as a header (X-Signature) in the request 
+   `signature = base64.b64encode(signature)`
+4. Provide the signature as a header (`X-Signature`) in the request 
 
-##Account/API KEY creation
+## Account/API KEY creation
 
-###Public API Endpoints
+### Public API Endpoints
 
-####Endpoint: “api/v1/AccountCreate”
+#### Endpoint: “api/v1/AccountCreate”
 
 Used by an application to create an account for a user.
 
@@ -35,7 +35,7 @@ Request fields:
 Response fields:
    * "token" (string): The token to use for checking the status of the account creation request.
 
-####Endpoint: “api/v1/AccountCreateStatus”
+#### Endpoint: “api/v1/AccountCreateStatus”
 
 Used to check the status of an account creation request. Returns the API KEY details once the request has been confirmed by the user.
 
@@ -47,7 +47,7 @@ Response fields:
    * "key" (string): If the user has confirmed the request this will have the API KEY (first time only), otherwise nil
    * "secret" (string): If the user has confirmed the request this will have the API secret (first time only, otherwise nil
 
-####Endpoint: “api/v1/AccountCreateCancel”
+#### Endpoint: “api/v1/AccountCreateCancel”
 
 Used to cancel an account creation request
 
@@ -57,7 +57,7 @@ Request fields:
 Response:
    * HttpOk on success
 
-####Endpoint: “api/v1/ApiKeyCreate”
+#### Endpoint: “api/v1/ApiKeyCreate”
 
 Used to create an API KEY for the user
 
@@ -68,7 +68,7 @@ Request fields:
 Response fields:
    * "token" (string): The token to use for checking the status of the API KEY creation request.
 
-####Endpoint: “api/v1/ApiKeyCreateStatus”
+#### Endpoint: “api/v1/ApiKeyCreateStatus”
 
 Used to check the status of an API KEY creation request. Returns the API KEY details once the request has been confirmed by the user.
 
@@ -80,7 +80,7 @@ Response fields:
    * "key" (string): If the user has confirmed the request this will have the API KEY key (first time only), otherwise nil
    * "secret" (string): If the user has confirmed the request this will have the API KEY secret (first time only, otherwise nil
 
-####Endpoint: “api/v1/ApiKeyCreateCancel”
+#### Endpoint: “api/v1/ApiKeyCreateCancel”
 
 Used to cancel an API KEY creation request
 
@@ -90,9 +90,9 @@ Request fields:
 Response:
    * HttpOk on success
 
-###Private API Endpoints
+### Private API Endpoints
 
-####Endpoint: “api/v1/ApiKeyDestroy”
+#### Endpoint: “api/v1/ApiKeyDestroy”
 
 Used to delete an API Key
 
@@ -105,7 +105,7 @@ Request fields:
 Response:
    * HttpOk on success
 
-####Endpoint: “api/v1/ApiKeyVerify”
+#### Endpoint: “api/v1/ApiKeyVerify”
 
 Used to check if API KEY details are correct, or to check if an implementation is working
 
@@ -118,16 +118,16 @@ Request fields:
 Response:
    * HttpOk on success
 
-##Market Info
+## Market Info
 
-####Endpoint: GET | POST “api/v1/MarketList”
+#### Endpoint: GET | POST “api/v1/MarketList”
 
 Used to get a list of all the market trading pair names
 
 Response fields:
    * "markets" (array<string>): An array of all the market names
 
-####Endpoint: “api/v1/MarketStatus”
+#### Endpoint: “api/v1/MarketStatus”
 
 Get a summary of the market status
 
@@ -143,7 +143,7 @@ Response fields:
    * “low” (string): The lowest price of the asset during the time period
    * “volume” (string): The amount of traded units of the asset during the time period
 
-####Endpoint: “api/v1/MarketDetail”
+#### Endpoint: “api/v1/MarketDetail”
 
 Get details of a market
 
@@ -159,7 +159,7 @@ Response fields:
    * “tradeDecimals” (int): The amount of decimals in the trading asset
    * “priceDecimals” (int): The amount of decimals in the pricing asset
 
-####Endpoint: “api/v1/MarketDepth”
+#### Endpoint: “api/v1/MarketDepth”
 
 Get the current market depth
 
@@ -170,13 +170,13 @@ Request fields:
 
 Response fields:
    * "asks" (array): Seller depth
-   * “ask[0]” (string): Order price
-   * “ask[1]” (string): Order amount
+      * “ask[0]” (string): Order price
+      * “ask[1]” (string): Order amount
    * “bids” (array): Buyer depth
-   * “bid[0]” (string): Order price
-   * “bid[1]” (string): Order amount
+      * “bid[0]” (string): Order price
+      * “bid[1]” (string): Order amount
 
-####Endpoint: “api/v1/MarketHistory”
+#### Endpoint: “api/v1/MarketHistory”
 
 Get the historical trades for a market
 
@@ -191,9 +191,9 @@ Response fields:
    * “amount” (string): Amount traded
    * “type” (string): Buy or sell
 
-##Account
+## Account
 
-####Endpoint: “api/v1/AccountBalance”
+#### Endpoint: “api/v1/AccountBalance”
 
 Used to show the balances of all assets for the user
 
@@ -208,7 +208,7 @@ Response fields:
    * “available” (string): Amount of the asset available for trading or withdrawals
    * “frozen” (string): Amount of the asset frozen in pending trades
 
-####Endpoint: “api/v1/AccountKyc”
+#### Endpoint: “api/v1/AccountKyc”
 
 Used to show the KYC level of the user
 
@@ -226,7 +226,7 @@ Response fields:
    * “withdrawalPeriod” (string): The withdrawal period
    * “withdrawalTotal” (string): The current total of the users pending and completed withdrawals during the current period
 
-####Endpoint: “api/v1/AccountKycUpgrade”
+#### Endpoint: “api/v1/AccountKycUpgrade”
 
 Used initiate a KYC level upgrade request
 
@@ -242,7 +242,7 @@ Response fields:
    * “serviceUrl” (string): The kyc service url
    * “status” (string): ...
 
-####Endpoint: “api/v1/AccountKycUpgradeStatus”
+#### Endpoint: “api/v1/AccountKycUpgradeStatus”
 
 Used to check the status of a KYC level upgrade request
 
@@ -256,9 +256,9 @@ Request fields:
 Response fields:
    * The same as AccountKycUpgrade
 
-##Trading
+## Trading
 
-####Order object description
+#### Order object description
 
 Here is a description of all the fields in an order object:
    * “id” (int): Order ID
@@ -276,7 +276,7 @@ Here is a description of all the fields in an order object:
    * “makerFeeRate” (string): Maker fee tate
    * “takerFeeRate” (string): Taker fee rate
 
-####Endpoint: “api/v1/OrderLimit”
+#### Endpoint: “api/v1/OrderLimit”
 
 Create a limit order
 
@@ -293,7 +293,7 @@ Request fields_
 Response:
    * An order object
 
-####Endpoint: “api/v1/OrderMarket”
+#### Endpoint: “api/v1/OrderMarket”
 
 Create a market order
 
@@ -309,7 +309,7 @@ Request fields:
 Response:
    * An order object
 
-####Endpoint: “api/v1/OrdersPending”
+#### Endpoint: “api/v1/OrdersPending”
 
 Return your list of pending orders
 
@@ -327,7 +327,7 @@ Response fields:
    * “limit” (int): The limit
    * “orders” (array): An array of order objects
 
-####Endpoint: “api/v1/OrdersExecuted”
+#### Endpoint: “api/v1/OrdersExecuted”
 
 Return your list of executed orders
 
@@ -345,7 +345,7 @@ Response fields:
    * “limit” (int): The limit
    * “orders” (array): An array of order objects
 
-####Endpoint: “api/v1/OrderPendingStatus”
+#### Endpoint: “api/v1/OrderPendingStatus”
 
 Return the status of a pending order
 
@@ -360,7 +360,7 @@ Request fields:
 Response:
    * An order object
 
-####Endpoint: “api/v1/OrderExecutedStatus”
+#### Endpoint: “api/v1/OrderExecutedStatus”
 
 Return the status of an executed order
 
@@ -374,7 +374,7 @@ Request fields:
 Response:
    * An order object
 
-####Endpoint: “api/v1/OrderCancel”
+#### Endpoint: “api/v1/OrderCancel”
 
 Cancel a pending order
 
@@ -388,7 +388,7 @@ Request fields:
 Response:
    * An order object
 
-####Endpoint: “api/v1/TradesExecuted”
+#### Endpoint: “api/v1/TradesExecuted”
 
 View completed trades
 
@@ -414,13 +414,13 @@ Response fields:
    * “date” (int):
    * “orderId” (int):
 
-##Websocket
+## Websocket
 
 Todo…
 
-##Brokerage
+## Brokerage
 
-####Endpoint: GET | POST “api/v1/BrokerMarkets”
+#### Endpoint: GET | POST “api/v1/BrokerMarkets”
 
 Get a list of open broker markets
 
@@ -428,7 +428,7 @@ Response fields:
    * "sellMarkets" (array<string>): An array of all the open sell markets
    * "buyMarkets" (array<string>): An array of all the open buy markets
 
-####Endpoint: “api/v1/BrokerQuote”
+#### Endpoint: “api/v1/BrokerQuote”
 
 Get a broker quote for buying or selling an amount of an asset
 
@@ -448,7 +448,7 @@ Response fields:
    * “amountReceive” (string): The amount of the receiving asset
    * “timeLimit” (int): The amount of time (in minutes) that the option will be held open for. The option will expire after this time.
 
-####Endpoint: “api/v1/BrokerCreate”
+#### Endpoint: “api/v1/BrokerCreate”
 
 Create a brokered order for buying or selling.
 
@@ -476,16 +476,16 @@ Response fields:
    * “txIdPayment” (string): The transaction id of the incoming payment to the broker
    * “recipient” (string): A cryptocurrency address or bank account number
    * “txIdRecipient” (string): The transaction id of the payment to the customer
-   * “status”: ‘created’, ‘ready’, ‘incoming’, ‘confirmed’, ‘sent’, ‘expired’
-   * ‘created’ - the order has been created, awaiting acceptance from client
-   * ‘ready’ - the order has been accepted, the broker is ready to receive payment
-   * ‘incoming’ - the broker has seen an incoming payment
-   * ‘confirmed’ - the broker has confirmed the payment, is ready to send the funds to the client
-   * ‘sent’ - the broker has sent the funds to the client
-   * ‘expired’ - the order has expired
-   * ‘error’ - the order is in a error state (underpaid?), requires manual intervention
+   * “status” (string): ‘created’, ‘ready’, ‘incoming’, ‘confirmed’, ‘sent’, ‘expired’
+      * ‘created’ - the order has been created, awaiting acceptance from client
+      * ‘ready’ - the order has been accepted, the broker is ready to receive payment
+      * ‘incoming’ - the broker has seen an incoming payment
+      * ‘confirmed’ - the broker has confirmed the payment, is ready to send the funds to the client
+      * ‘sent’ - the broker has sent the funds to the client
+      * ‘expired’ - the order has expired
+      * ‘error’ - the order is in a error state (underpaid?), requires manual intervention
 
-####Endpoint: “api/v1/BrokerAccept”
+#### Endpoint: “api/v1/BrokerAccept”
 
 Accept an order. Once the order is in the ready state you can proceed with payment.
 
@@ -499,7 +499,7 @@ Request fields:
 Response fields:
    * The same as BrokerChain
 
-####Endpoint: “api/v1/BrokerStatus”
+#### Endpoint: “api/v1/BrokerStatus”
 
 Check the status of an order
 
