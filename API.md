@@ -470,7 +470,7 @@ Response fields:
    * “token” (string): Token to identify order
    * “invoiceId” (string): Id to associate payment
    * “paymentAddress” (string): The cryptocurrency payment address, used when sending blockchain assets. If the ‘invoiceId’ field is not nil, then the invoiceId must be included as a json formatted field as an attachment to the transaction
-   * Eg. ‘{“invoiceId”: “234873”}’
+      * Eg. ‘{“invoiceId”: “234873”}’
    * “paymentUrl” (string): If the user needs to send fiat to complete the order a url where they can do so will be displayed here
    * “txIdPayment” (string): The transaction id of the incoming payment to the broker
    * “recipient” (string): A cryptocurrency address or bank account number
@@ -496,7 +496,7 @@ Request fields:
    * “token” (string): The the order token
 
 Response fields:
-   * The same as BrokerChain
+   * The same as BrokerCreate
 
 #### Endpoint: “api/v1/BrokerStatus”
 
@@ -510,4 +510,4 @@ Request fields:
    * “token” (string): The the order token
 
 Response fields:
-   * The same as BrokerChain
+   * The same as BrokerCreate
