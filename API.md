@@ -466,7 +466,7 @@ Response fields:
    * “amountSend” (string): The amount of asset being sent
    * “assetReceive” (string): The asset the customer will receive in exchange
    * “amountReceive” (string): The amount of the receiving asset
-   * “expiry” (int): Unix timestamp of the order
+   * “expiry” (int): Unix timestamp of the order expiry time
    * “token” (string): Token to identify order
    * “invoiceId” (string): Id to associate payment
    * “paymentAddress” (string): The cryptocurrency payment address, used when sending blockchain assets. If the ‘invoiceId’ field is not nil, then the invoiceId must be included as a json formatted field as an attachment to the transaction
