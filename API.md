@@ -185,10 +185,10 @@ Request fields:
 
 Response fields:
    * "trades" (array): Array of trade objects
-   * “date” (int): Date as a unix timestamp
-   * “price” (string): Price of trade
-   * “amount” (string): Amount traded
-   * “type” (string): Buy or sell
+      * “date” (int): Date as a unix timestamp
+      * “price” (string): Price of trade
+      * “amount” (string): Amount traded
+      * “type” (string): Buy or sell
 
 ## Account
 
@@ -204,8 +204,8 @@ Request fields:
 
 Response fields:
    * "assets" (object): Dictionary of asset balances
-   * “available” (string): Amount of the asset available for trading or withdrawals
-   * “frozen” (string): Amount of the asset frozen in pending trades
+      * “available” (string): Amount of the asset available for trading or withdrawals
+      * “frozen” (string): Amount of the asset frozen in pending trades
 
 #### Endpoint: “api/v1/AccountKyc”
 
@@ -219,11 +219,11 @@ Request fields:
 
 Response fields:
    * "kyc" (object): 
-   * “level” (string): The kyc level of the user
-   * “withdrawalLimit” (string): The total amount of withdrawals (as converted to the withdrawal asset value) allowed within the withdrawal period
-   * “withdrawalAsset” (string): The denomination of the withdrawal limit
-   * “withdrawalPeriod” (string): The withdrawal period
-   * “withdrawalTotal” (string): The current total of the users pending and completed withdrawals during the current period
+      * “level” (string): The kyc level of the user
+      * “withdrawalLimit” (string): The total amount of withdrawals (as converted to the withdrawal asset value) allowed within the withdrawal period
+      * “withdrawalAsset” (string): The denomination of the withdrawal limit
+      * “withdrawalPeriod” (string): The withdrawal period
+      * “withdrawalTotal” (string): The current total of the users pending and completed withdrawals during the current period
 
 #### Endpoint: “api/v1/AccountKycUpgrade”
 
@@ -237,9 +237,9 @@ Request fields:
 
 Response fields:
    * "kyc_request" (object): 
-   * “token” (string): The kyc upgrade token
-   * “serviceUrl” (string): The kyc service url
-   * “status” (string): ...
+      * “token” (string): The kyc upgrade token
+      * “serviceUrl” (string): The kyc service url
+      * “status” (string): ...
 
 #### Endpoint: “api/v1/AccountKycUpgradeStatus”
 
