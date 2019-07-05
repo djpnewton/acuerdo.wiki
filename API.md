@@ -402,16 +402,16 @@ Request fields:
 
 Response fields:
    * “trades” (array): An array of trade objects
-   * “id” (int):
-   * “market” (string):
-   * “role” (string): ‘taker’ or ‘maker’
-   * “amount” (string):
-   * “price” (string):
-   * “executedValue” (string):
-   * “fee” (string):
-   * “feeAsset” (string):
-   * “date” (int):
-   * “orderId” (int):
+      * “id” (int):
+      * “market” (string):
+      * “role” (string): ‘taker’ or ‘maker’
+      * “amount” (string):
+      * “price” (string):
+      * “executedValue” (string):
+      * “fee” (string):
+      * “feeAsset” (string):
+      * “date” (int):
+      * “orderId” (int):
 
 ## Websocket
 
