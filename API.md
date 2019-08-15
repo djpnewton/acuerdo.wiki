@@ -104,7 +104,7 @@ Request fields:
 Response:
    * HttpOk on success
 
-#### Endpoint: “api/v1/ApiKeyVerify”
+#### Endpoint: “api/v1/ApiKeyValidate”
 
 Used to check if API KEY details are correct, or to check if an implementation is working
 
