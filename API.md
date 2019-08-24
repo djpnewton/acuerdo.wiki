@@ -373,6 +373,21 @@ Request fields:
 Response:
    * An order object
 
+#### Endpoint: “api/v1/OrderStatus”
+
+Return the status of an order (pending or executed), a convenience function that wraps `OrderPendingStatus` and `OrderExecutedStatus`
+
+_Requires authorisation_
+
+Request fields:
+   * “key” (string): The API KEY
+   * “nonce” (int): The request nonce
+   * “market” (string): The market of the order
+   * “id” (int): The order id
+
+Response:
+   * An order object
+
 #### Endpoint: “api/v1/OrderCancel”
 
 Cancel a pending order
