@@ -6,6 +6,31 @@ All endpoints are POST (unless otherwise specified) with both request and respon
 
 Financial numbers are often formatted as a string as JSON does not have a decimal type
 
+##### HTTP 400 responses:
+The body of the response describes the error:
+   * "expired": The request has expired
+   * "authentication failed": The authentication failed
+   * "old nonce": An old nonce was used
+   * "internal error": An internal error occurred
+   * "kyc service not available": There is no service available to process KYC upgrade requests
+   * "fiat payment service not available": There is no service available to process fiat payments
+   * "fiat payments of '{ASSET}' not enabled": The fiat payment service does not support the required asset
+   * "invalid market": The market does not exist
+   * "Market does not exist": The market does not exist
+   * "Amount not present": The amount parameter is required
+   * "Amount is less then {X}": The amount parameter must be equal or greater then X 
+   * "Amount is not a multiple of {X}": The amount parameter must be a multiple of X
+   * "Price not present": The price parameter is required
+   * "Price is less then {X}": The price parameter must be equal or greater then X
+   * "Price is not a multiple of {X}": The price parameter must be a multiple of X
+   * "Invalid side '{X}'": The order side is not valid ('buy' or 'sell')
+   * "insufficient balance": Insufficient balance to create the order
+   * "insufficient liquidity": Insufficient market liquidity to create the order
+   * "invalid order": The parameters (market, order id) do not specify a valid order 
+   * "amount too low": The amount provided is below the minimum required
+   * "invalid recipient": The recipient (cryptocurrency address or bank account number) is not valid
+   * "Your withdrawal limit is {AMOUNT} {ASSET} equivalent, your current withdrawal total this period ({WITHDRAWAL_PERIOD}) is {TOTAL_THIS_PERIOD} {WITHDRAWAL_ASSET}": The order would exeed your withdrawal limit
+
 ## API Authorization
 
 Certain API endpoints require signing with the API secret.
