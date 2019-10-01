@@ -515,11 +515,12 @@ Response fields:
    * “txIdPayment” (string): The transaction id of the incoming payment to the broker
    * “recipient” (string): A cryptocurrency address or bank account number
    * “txIdRecipient” (string): The transaction id of the payment to the customer
-   * “status” (string): ‘created’, ‘ready’, ‘incoming’, ‘confirmed’, ‘sent’, ‘expired’
+   * “status” (string): ‘created’, ‘ready’, ‘incoming’, ‘confirmed’, ‘payoutwait’, ‘sent’, ‘expired’
       * ‘created’ - the order has been created, awaiting acceptance from client
       * ‘ready’ - the order has been accepted, the broker is ready to receive payment
       * ‘incoming’ - the broker has seen an incoming payment
       * ‘confirmed’ - the broker has confirmed the payment, is ready to send the funds to the client
+      * ‘payoutwait’ - the broker has created the payout, and it is awaiting action
       * ‘sent’ - the broker has sent the funds to the client
       * ‘expired’ - the order has expired
       * ‘error’ - the order is in a error state (underpaid?), requires manual intervention
