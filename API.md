@@ -215,6 +215,25 @@ Response fields:
       * “amount” (string): Amount traded
       * “type” (string): Buy or sell
 
+#### Endpoint: “api/v1/MarketChart”
+
+Get the candlestick chart data for a market
+
+Request fields:
+   * “market” (string): The market to query
+   * “start” (int): The start date (unix timestamp)
+   * “end” (int): The end date (unix timestamp)
+   * “interval” (int): The time period of one candlestick in seconds (must be a multiple of 3600)
+
+Response fields:
+   * "candlesticks" (array): Array of candlestick objects
+      * “date” (int): Date as a unix timestamp
+      * “open” (string): Price at market open
+      * “close” (string): Price at market close
+      * “high” (string): Highest price during market period
+      * “low” (string): Lowest price during market period
+      * “volume” (string): Volume of trades during market period
+
 ## Account
 
 #### Endpoint: “api/v1/AccountBalance”
