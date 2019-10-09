@@ -27,7 +27,7 @@ The body of the response describes the error:
    * "insufficient balance": Insufficient balance to create the order
    * "insufficient liquidity": Insufficient market liquidity to create the order
    * "invalid order": The parameters (market, order id) do not specify a valid order 
-   * "amount too low": The amount provided is below the minimum required
+   * "amount too low (minimum is {MIN_AMOUNT})": The amount provided is below the minimum required
    * "invalid recipient": The recipient (cryptocurrency address or bank account number) is not valid
    * "Your withdrawal limit is {AMOUNT} {ASSET} equivalent, your current withdrawal total this period ({WITHDRAWAL_PERIOD}) is {TOTAL_THIS_PERIOD} {WITHDRAWAL_ASSET}": The order would exeed your withdrawal limit
 
