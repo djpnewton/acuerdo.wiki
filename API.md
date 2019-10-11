@@ -584,7 +584,7 @@ Request fields:
    * “nonce” (int): The request nonce
    * “offset” (int): The offset (how many items to skip) of the query
    * “limit” (int): The limit (max items to return) of the query
-   * “status” (string): Only return items with this status
+   * “status” (string): Only return items with this status (optional)
 
 Response fields:
    * “offset” (int): The offset of the query
