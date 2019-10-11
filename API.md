@@ -572,3 +572,21 @@ Request fields:
 
 Response fields:
    * The same as BrokerCreate
+
+#### Endpoint: “api/v1/BrokerOrders”
+
+Get the users list of orders
+
+_Requires authorisation_
+
+Request fields:
+   * “key” (string): The API KEY
+   * “nonce” (int): The request nonce
+   * “offset” (int): The offset (how many items to skip) of the query
+   * “limit” (int): The limit (max items to return) of the query
+   * “status” (string): Only return items with this status
+
+Response fields:
+   * “offset” (int): The offset of the query
+   * “limit” (int): The limit of the query
+   * "orders" (array): The broker order objects (same as response from BrokerCreate)
