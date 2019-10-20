@@ -499,6 +499,7 @@ Request fields:
    * “market” (string): The market to trade in
    * “side” (string): ‘buy’ or ‘sell’
    * “amount” (string): The amount of the asset to trade
+   * “amountAsQuoteCurrency” (bool): If set the "amount" parameter refers to the quote currency of the market (eg for the market "ZAPNZD" it would now refer to the amount of NZD, default: False)
 
 Response fields:
    * "assetSend" (string): The asset being sold
@@ -519,6 +520,7 @@ Request fields:
    * “market” (string): The market to trade in
    * “side” (string): ‘buy’ or ‘sell’
    * “amount” (string): The amount of the asset to trade
+   * “amountAsQuoteCurrency” (bool): If set the "amount" parameter refers to the quote currency of the market (eg for the market "ZAPNZD" it would now refer to the amount of NZD, default: False)
    * “recipient” (string): A cryptocurrency address or bank account number
 
 Response fields:
