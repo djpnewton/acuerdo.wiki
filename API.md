@@ -319,6 +319,7 @@ Here is a description of all the fields in an order object:
    * “feePaid” (string): Fee paid (‘buy’: in units of the price asset, ‘sell’: in units of the trade asset)
    * “makerFeeRate” (string): Maker fee tate
    * “takerFeeRate” (string): Taker fee rate
+   * “active” (bool): If this is false that means the order is no longer active (cancelled, fully executed etc)
 
 #### Endpoint: “api/v1/OrderLimit”
 
