@@ -167,6 +167,7 @@ Response fields:
    * “high” (string): The highest price of the asset during the time period
    * “low” (string): The lowest price of the asset during the time period
    * “volume” (string): The amount of traded units of the asset during the time period
+   * “last” (string): The last price traded 
 
 #### Endpoint: “api/v1/MarketDetail”
 
